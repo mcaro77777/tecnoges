@@ -25,8 +25,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="site.css?v=20261129">
-  <script defer src="site.js?v=20261129"></script>
+  <link rel="stylesheet" href="site.css?v=20261129b">
+  <script defer src="site.js?v=20261129b"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -74,31 +74,44 @@
   </header>
 
   <main id="contenido">
-    <div class="home-opening">
-      <section class="home-shell home-hero" aria-labelledby="hero-title">
+    <section class="home-opening" aria-labelledby="hero-title">
+      <div class="hero-scene" aria-hidden="true">
+        <img src="assets/cinematic/hero-cinta-titanio.webp" width="1672" height="941" alt="" fetchpriority="high">
+      </div>
+      <div class="home-shell home-hero">
         <div class="home-copy">
-          <h1 id="hero-title">Tu operación merece un <em>sistema propio</em> que sí se adapte.</h1>
-          <p>Diseñamos, migramos e implementamos sistemas propios para empresas que necesitan más control sobre sus procesos, datos y evolución tecnológica.</p>
+          <h1 id="hero-title"><span>Tu operación.</span> <em>Tu propio sistema.</em></h1>
+          <p>Diseñamos, integramos y migramos software a medida. Automatiza procesos y aplica inteligencia artificial con control sobre tus datos.</p>
           <div class="home-actions hero-actions">
             <a class="button button-whatsapp home-primary" href="https://wa.me/56993991036?text=Hola%2C%20quiero%20evaluar%20mi%20sistema%20actual%20con%20MS%20Soluciones%20Tecnol%C3%B3gicas%20SpA." target="_blank" rel="noopener noreferrer">Conversemos por WhatsApp <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
-            <a class="button button-secondary home-secondary" href="#soluciones">Ver soluciones implementadas</a>
+            <a class="button button-secondary home-secondary" href="#demo-gesfru">Explorar GESFRU <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
           </div>
-          <p class="home-support">Integramos lo que ya utilizas, lo migramos por etapas o construimos sobre productos que ya están en funcionamiento.</p>
         </div>
+        <button class="hero-motion icon-button" type="button" aria-label="Pausar animación del fondo" aria-pressed="false" hidden>
+          <svg class="motion-pause" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+          <svg class="motion-play" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg>
+        </button>
+      </div>
+    </section>
 
-        <div class="product-visual">
-          <figure class="product-frame">
-            <div class="frame-top"><span class="frame-mark" aria-hidden="true"></span><strong>GESFRU</strong><span>Gestión frutícola</span></div>
-            <img id="product-image" src="assets/gesfru-panel-web.jpg" fetchpriority="high" width="1200" height="728" alt="Panel gerencial de GESFRU con datos ficticios">
-            <figcaption>Demostración con datos ficticios</figcaption>
-          </figure>
+    <section class="home-demo" id="demo-gesfru" aria-labelledby="demo-title">
+      <div class="home-shell product-visual">
+        <div class="product-intro reveal">
+          <h2 id="demo-title">GESFRU<br> en acción.</h2>
+          <p>Una vista de la operación frutícola, desde el seguimiento gerencial hasta el despacho.</p>
           <div class="product-views" aria-label="Vistas de demostración de GESFRU" role="group">
             <button type="button" aria-pressed="true" data-product-view data-image="assets/gesfru-panel-web.jpg" data-alt="Panel gerencial de GESFRU con datos ficticios">Panel gerencial</button>
             <button type="button" aria-pressed="false" data-product-view data-image="assets/gesfru-despachos-web.jpg" data-alt="Vista de despachos de GESFRU con datos ficticios">Despachos</button>
           </div>
+          <a class="demo-link" href="#soluciones">Ver las soluciones implementadas <span aria-hidden="true">↗</span></a>
         </div>
-      </section>
-    </div>
+          <figure class="product-frame">
+            <div class="frame-top"><span class="frame-mark" aria-hidden="true"></span><strong>GESFRU</strong><span>Gestión frutícola</span></div>
+            <img id="product-image" src="assets/gesfru-panel-web.jpg" loading="lazy" width="1200" height="728" alt="Panel gerencial de GESFRU con datos ficticios">
+            <figcaption>Demostración con datos ficticios</figcaption>
+          </figure>
+      </div>
+    </section>
 
     <section class="home-presentation" aria-labelledby="sofia-title">
       <div class="home-shell presentation-inner">

@@ -134,6 +134,20 @@
     dialogTrigger?.focus();
   });
 
+  const heroOpening = document.querySelector('.home-opening');
+  const motionToggle = heroOpening?.querySelector('.hero-motion');
+  const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (motionToggle) {
+    const updateMotionControl = () => { motionToggle.hidden = motionPreference.matches; };
+    updateMotionControl();
+    motionPreference.addEventListener('change', updateMotionControl);
+    motionToggle.addEventListener('click', () => {
+      const paused = heroOpening.toggleAttribute('data-motion-paused');
+      motionToggle.setAttribute('aria-pressed', String(paused));
+    });
+  }
+
   const productImage = document.getElementById('product-image');
   const productViews = document.querySelectorAll('[data-product-view]');
 
