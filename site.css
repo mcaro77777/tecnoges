@@ -840,3 +840,99 @@ html[data-theme="dark"] .product-badge { color: #7bd6ff; background: #153341; }
   .sofia-portrait { width: min(100%, 196px); }
   .sofia-portrait img { aspect-ratio: 3 / 2; object-position: center top; }
 }
+
+/* Sofía presenta GESFRU en el borde del hero. */
+.home-hero {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(24px, 4.1vw, 64px);
+}
+.home-copy h1 { font-size: clamp(3.2rem, 5.85vw, 6.35rem); }
+
+.sofia-portal {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 447px);
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #89f3da80;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #204b4c, #10232deb 53%, #0a2028);
+  box-shadow: 0 0 0 7px #6fe8ce10, 0 22px 56px #020a10a6, 0 0 54px #13bda83d;
+}
+.sofia-portal::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  border-top-color: #b1ffed;
+  border-right-color: #8df5d3;
+  opacity: .68;
+}
+.sofia-portal-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e9eeee;
+}
+.sofia-portal-frame video { display: block; width: 100%; height: auto; }
+.sofia-portal-identity {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  color: #e6faf6;
+  background: #10242deb;
+  font-size: .75rem;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.sofia-portal-identity span { color: #bce3d9; }
+.sofia-portal-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; min-height: 51px; padding: 9px 1px 0; }
+.sofia-portal-play {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  border: 1px solid #527a78;
+  border-radius: 8px;
+  background: #183942;
+  color: #e8fff8;
+  font-size: .83rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sofia-portal-play[hidden], .sofia-portal-note[hidden] { display: none; }
+.sofia-portal-play:enabled:hover { background: #24554f; border-color: #a9e8dd; }
+.sofia-portal-play:disabled { opacity: .65; cursor: wait; }
+.sofia-portal-play svg { width: 16px; height: 16px; fill: #a5f1d9; color: #a5f1d9; }
+.sofia-portal-note { flex: 1 1 138px; margin: 0; color: #c2d8dd; font-size: .75rem; line-height: 1.3; }
+.home-demo[data-sofia-arrival] .product-visual { border-color: #91e8d2; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sofia-portal { animation: home-rise .78s .14s both cubic-bezier(.2, .65, .2, 1); }
+  html.sofia-handoff::view-transition-group(sofia-frame) {
+    animation-duration: .78s;
+    animation-timing-function: cubic-bezier(.22, .72, .25, 1);
+  }
+  html.sofia-handoff::view-transition-old(sofia-frame),
+  html.sofia-handoff::view-transition-new(sofia-frame) { height: 100%; object-fit: cover; }
+  html.sofia-handoff::view-transition-old(root),
+  html.sofia-handoff::view-transition-new(root) { animation-duration: .6s; }
+}
+@media (max-width: 900px) {
+  .home-hero { gap: 22px; }
+  .home-copy h1 { font-size: clamp(2.65rem, 6vw, 3.8rem); }
+}
+@media (max-width: 720px) {
+  .home-hero { grid-template-columns: 1fr; gap: 27px; padding-block: 48px 90px; }
+  .home-copy h1 { font-size: clamp(2.65rem, 9.4vw, 4.5rem); }
+  .sofia-portal { justify-self: start; width: min(calc(100% - 5px), 410px); }
+  .hero-motion { bottom: 38px; width: 38px; height: 38px; }
+}

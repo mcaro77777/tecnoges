@@ -148,6 +148,75 @@
     });
   }
 
+  const sofiaClip = document.getElementById('sofia-gesfru-clip');
+  const sofiaPlay = document.querySelector('.sofia-portal-play');
+  const sofiaNote = document.querySelector('.sofia-portal-note');
+  const sofiaFrame = document.querySelector('.sofia-portal-frame');
+  const demoSection = document.getElementById('demo-gesfru');
+  const demoFrame = demoSection?.querySelector('.product-frame');
+  const demoTitle = document.getElementById('demo-title');
+
+  if (sofiaClip && sofiaPlay && sofiaNote && sofiaFrame && demoSection && demoFrame && demoTitle) {
+    sofiaPlay.hidden = false;
+    sofiaNote.hidden = false;
+
+    sofiaPlay.addEventListener('click', async () => {
+      const restoreFocus = document.activeElement === sofiaPlay;
+      sofiaPlay.disabled = true;
+      if (sofiaClip.ended) sofiaClip.currentTime = 0;
+
+      try {
+        await sofiaClip.play();
+        sofiaClip.controls = true;
+        if (restoreFocus && [sofiaPlay, document.body].includes(document.activeElement)) {
+          sofiaClip.focus({ preventScroll: true });
+        }
+        sofiaPlay.hidden = true;
+      } catch (_) {
+        sofiaNote.textContent = 'El video no está disponible. Puedes abrir la demo de GESFRU desde el inicio.';
+      } finally {
+        sofiaPlay.disabled = false;
+      }
+    });
+
+    sofiaClip.addEventListener('ended', async () => {
+      sofiaPlay.querySelector('span').textContent = 'Repetir presentación';
+      sofiaPlay.hidden = false;
+
+      const clipBounds = sofiaClip.getBoundingClientRect();
+      if (clipBounds.bottom < 80 || clipBounds.top > window.innerHeight - 80) return;
+
+      const showDemo = () => {
+        demoSection.setAttribute('data-sofia-arrival', '');
+        demoSection.scrollIntoView({ behavior: 'instant' });
+        demoTitle.focus({ preventScroll: true });
+      };
+
+      if (motionPreference.matches || !document.startViewTransition) {
+        showDemo();
+        return;
+      }
+
+      const root = document.documentElement;
+      root.classList.add('sofia-handoff');
+      sofiaFrame.style.viewTransitionName = 'sofia-frame';
+
+      try {
+        await document.startViewTransition(() => {
+          sofiaFrame.style.viewTransitionName = '';
+          demoFrame.style.viewTransitionName = 'sofia-frame';
+          showDemo();
+        }).finished;
+      } catch (_) {
+        showDemo();
+      } finally {
+        sofiaFrame.style.viewTransitionName = '';
+        demoFrame.style.viewTransitionName = '';
+        root.classList.remove('sofia-handoff');
+      }
+    });
+  }
+
   const productImage = document.getElementById('product-image');
   const productViews = document.querySelectorAll('[data-product-view]');
 
