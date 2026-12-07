@@ -25,8 +25,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="site.css?v=20261201">
-  <script defer src="site.js?v=20261129c"></script>
+  <link rel="stylesheet" href="site.css?v=20261207">
+  <script defer src="site.js?v=20261207"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -116,13 +116,14 @@
           <h2 id="demo-title" tabindex="-1">GESFRU<br> en acción.</h2>
           <p>Una vista de la operación frutícola, desde el seguimiento gerencial hasta el despacho.</p>
           <div class="product-views" aria-label="Vistas de demostración de GESFRU" role="group">
-            <button type="button" aria-pressed="true" data-product-view data-image="assets/gesfru-panel-web.jpg" data-alt="Panel gerencial de GESFRU con datos ficticios">Panel gerencial</button>
-            <button type="button" aria-pressed="false" data-product-view data-image="assets/gesfru-despachos-web.jpg" data-alt="Vista de despachos de GESFRU con datos ficticios">Despachos</button>
+            <button type="button" aria-pressed="true" data-product-view data-label="Panel gerencial" data-image="assets/gesfru-panel-web.jpg" data-width="1200" data-height="728" data-alt="Panel gerencial de GESFRU con datos ficticios"><strong>Panel gerencial</strong><span>Temporada actual frente al año anterior.</span></button>
+            <button type="button" aria-pressed="false" data-product-view data-label="Despachos" data-image="assets/gesfru-despachos-web.jpg" data-width="1200" data-height="632" data-alt="Vista de despachos de GESFRU con datos ficticios"><strong>Despachos</strong><span>Guías, mercados, pallets y estados.</span></button>
+            <button type="button" aria-pressed="false" data-product-view data-label="Detalle de despacho" data-image="assets/gesfru-detalle-web.jpg" data-width="1200" data-height="705" data-alt="Detalle de un despacho en GESFRU con pallets y temperaturas, con datos ficticios"><strong>Detalle de despacho</strong><span>Pallet por pallet, con temperatura y termógrafo.</span></button>
           </div>
           <a class="demo-link" href="#soluciones">Ver las soluciones implementadas <span aria-hidden="true">↗</span></a>
         </div>
           <figure class="product-frame">
-            <div class="frame-top"><span class="frame-mark" aria-hidden="true"></span><strong>GESFRU</strong><span>Gestión frutícola</span></div>
+            <div class="frame-top"><span class="frame-mark" aria-hidden="true"></span><strong>GESFRU</strong><span id="product-view-name">Panel gerencial</span></div>
             <img id="product-image" src="assets/gesfru-panel-web.jpg" loading="lazy" width="1200" height="728" alt="Panel gerencial de GESFRU con datos ficticios">
             <figcaption>Demostración con datos ficticios</figcaption>
           </figure>

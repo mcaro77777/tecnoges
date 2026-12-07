@@ -946,3 +946,92 @@ html[data-theme="dark"] .product-badge { color: #7bd6ff; background: #153341; }
   .sofia-portal { justify-self: start; width: min(calc(100% - 5px), 410px); }
   .hero-motion { bottom: 38px; width: 38px; height: 38px; }
 }
+
+/* Dirección A · Continuidad: grafito y coral en todo el sitio. */
+:root {
+  --bg: #f8f6f6;
+  --surface-2: #f3efef;
+  --surface-3: #ebe5e6;
+  --border: #e6dfe0;
+  --border-strong: #d7cdd0;
+  --primary: #a83e34;
+  --primary-hover: #8f3329;
+  --primary-soft: #fbeeeb;
+  --primary-glow: rgba(168, 62, 52, .18);
+}
+html[data-theme="dark"] {
+  --bg: #121115;
+  --surface: #1d191f;
+  --surface-2: #242025;
+  --surface-3: #2f2930;
+  --border: #3a3137;
+  --border-strong: #51424a;
+  --primary: #ff9d87;
+  --primary-hover: #ffbaaa;
+  --primary-soft: #3d2629;
+  --primary-glow: rgba(255, 157, 135, .2);
+}
+.mini-sidebar { background: #1d191f; }
+.mini-sidebar i:first-child { background: var(--primary); }
+.final-cta { background: radial-gradient(ellipse at 88% 0%, #6a3a3c, transparent 58%), radial-gradient(ellipse at 0% 100%, #3a2428, transparent 50%), #1d191f; }
+.final-cta .button-light { background: var(--hero-coral); color: var(--hero-on-coral); }
+.final-cta .button-light:hover { background: #ffbaaa; }
+.final-cta :focus-visible { outline: 2px solid var(--hero-coral); }
+.eyebrow.light { color: #ffc0ad; }
+html[data-theme="dark"] .chat-row.outgoing { color: var(--hero-on-coral); }
+
+/* GESFRU en acción: selector de vistas sincronizado con el marco (patrón Features With Panel). */
+.product-visual .product-views { display: grid; gap: 4px; margin-top: 24px; }
+.product-visual .product-views button {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  min-height: 0;
+  padding: 11px 12px 11px 30px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #eee0e4;
+  text-align: left;
+  font-size: .9rem;
+  line-height: 1.3;
+  transition: background .2s ease, border-color .2s ease;
+}
+.product-views button strong { font-weight: 700; }
+.product-views button span { color: #bfaeb4; font-size: .78rem; }
+.product-visual .product-views button::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 11px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid #80656e;
+  border-radius: 50%;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.product-visual .product-views button:hover { border-color: #80656e; background: #352b31; }
+.product-visual .product-views button[aria-pressed="true"] { border-color: #8d5e5c; background: #3d2c31; color: var(--hero-text); font-weight: inherit; }
+.product-visual .product-views button[aria-pressed="true"]::before { border-color: var(--hero-coral); background: var(--hero-coral); box-shadow: 0 0 0 4px #ff9d8726; }
+.product-visual .product-views button[aria-pressed="true"] span { color: #efccc6; }
+
+@media (max-width: 720px) {
+  .product-visual .product-views { display: flex; flex-wrap: wrap; gap: 8px; }
+  .product-visual .product-views button { flex: none; padding: 10px 13px 10px 28px; border-color: #80656e; background: #352b31; }
+  .product-visual .product-views button::before { top: 50%; translate: 0 -50%; left: 10px; }
+  .product-views button span { display: none; }
+}
+
+/* Continuidad desde Sofía: el marco del producto se expande al entrar (patrón Scroll media expansion). */
+@media (prefers-reduced-motion: no-preference) and (min-width: 721px) {
+  .home-demo[data-expand] .product-frame {
+    transition: transform .95s cubic-bezier(.22, .72, .25, 1), border-radius .95s ease, box-shadow .95s ease;
+  }
+  .home-demo[data-expand] .product-frame:not(.is-expanded) {
+    transform: translateY(34px) scale(.9);
+    border-radius: 22px;
+  }
+  .home-demo[data-expand] .product-frame.is-expanded {
+    box-shadow: 0 0 0 1px #ff9d8740, 0 18px 46px #0004, 0 0 56px #d95f4521;
+  }
+}

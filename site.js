@@ -188,6 +188,7 @@
 
       const showDemo = () => {
         demoSection.setAttribute('data-sofia-arrival', '');
+        demoFrame.classList.add('is-expanded');
         demoSection.scrollIntoView({ behavior: 'instant' });
         demoTitle.focus({ preventScroll: true });
       };
@@ -217,19 +218,55 @@
     });
   }
 
-  const productImage = document.getElementById('product-image');
-  const productViews = document.querySelectorAll('[data-product-view]');
+  // Al entrar en la demo, el marco del producto se expande (sin efecto con movimiento reducido).
+  if (demoSection && demoFrame && 'IntersectionObserver' in window && !motionPreference.matches) {
+    demoSection.setAttribute('data-expand', '');
+    const expandObserver = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      demoFrame.classList.add('is-expanded');
+      expandObserver.disconnect();
+    }, { threshold: 0.3 });
+    expandObserver.observe(demoFrame);
+  }
 
-  productViews.forEach((view) => {
-    view.addEventListener('click', () => {
+  const productImage = document.getElementById('product-image');
+  const productViewName = document.getElementById('product-view-name');
+  const productViews = [...document.querySelectorAll('[data-product-view]')];
+
+  // Precarga las vistas para que el cambio de captura no parpadee.
+  productViews.slice(1).forEach((view) => { const preload = new Image(); preload.src = view.dataset.image; });
+
+  const showProductView = (view) => {
+    if (!productImage || view.getAttribute('aria-pressed') === 'true') return;
+    productViews.forEach((option) => option.setAttribute('aria-pressed', String(option === view)));
+
+    const swap = () => {
       productImage.src = view.dataset.image;
       productImage.alt = view.dataset.alt;
-      productViews.forEach((option) => option.setAttribute('aria-pressed', String(option === view)));
+      if (view.dataset.width) productImage.width = Number(view.dataset.width);
+      if (view.dataset.height) productImage.height = Number(view.dataset.height);
+      if (productViewName) productViewName.textContent = view.dataset.label || '';
+    };
 
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        productImage.getAnimations().forEach((animation) => animation.cancel());
-        productImage.animate([{ opacity: 0.7 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
-      }
+    if (motionPreference.matches) { swap(); return; }
+    productImage.getAnimations().forEach((animation) => animation.cancel());
+    productImage.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(.985)' }], { duration: 140, easing: 'ease-in' }).finished
+      .then(() => {
+        swap();
+        productImage.animate([{ opacity: 0, transform: 'scale(1.015)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2, .65, .2, 1)' });
+      })
+      .catch(swap);
+  };
+
+  productViews.forEach((view, index) => {
+    view.addEventListener('click', () => showProductView(view));
+    view.addEventListener('keydown', (event) => {
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = productViews[(index + step + productViews.length) % productViews.length];
+      next.focus();
+      showProductView(next);
     });
   });
 
